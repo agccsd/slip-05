@@ -1,0 +1,132 @@
+SLIP 05
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+=======================================================
+File Name:
+App.jsx
+
+Required Setup:
+npm install react-router-dom
+
+Program:
+import React, { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (username === "Admin" && password === "Pass123") {
+      setMessage("Login Successful");
+      console.log("Valid User");
+    } else {
+      setMessage("Unauthorized Access");
+      console.log("Unauthorized Access");
+    }
+  }
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>Login Form</h2>
+      <form onSubmit={handleSubmit}>
+        <label>Username:</label>
+        <br />
+        <input
+          type="text"
+          placeholder="Enter Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          required
+        />
+        <br /><br />
+        <label>Password:</label>
+        <br />
+        <input
+          type="password"
+          placeholder="Enter Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+        <br /><br />
+        <button type="submit">Login</button>
+      </form>
+      <h3>{message}</h3>
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>404 Error, Page Not Found</h2>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder: cd my-app
+3. Install dependencies: npm install && npm install react-router-dom
+4. Replace the contents of src/App.jsx with the code above.
+5. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================================================
+
+Required Libraries:
+pip install pandas numpy scikit-learn
+
+Program:
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# Load dataset (ensure Salary_positions.csv is in the same folder)
+data = pd.read_csv("Salary_positions.csv")
+
+# Select feature (Level) and target (Salary)
+X = data[["Level"]]
+y = data["Salary"]
+
+# Transform features to polynomial features of degree 4
+poly = PolynomialFeatures(degree=4)
+X_poly = poly.fit_transform(X)
+
+# Fit Polynomial Linear Regression model
+model = LinearRegression()
+model.fit(X_poly, y)
+
+# Predict salary for Level 11
+level11 = poly.transform(pd.DataFrame([[11]], columns=["Level"]))
+salary11 = model.predict(level11)
+print(f"Salary of Level 11: {salary11[0]:.2f}")
+
+# Predict salary for Level 12
+level12 = poly.transform(pd.DataFrame([[12]], columns=["Level"]))
+salary12 = model.predict(level12)
+print(f"Salary of Level 12: {salary12[0]:.2f}")
+
+How to Run:
+1. Ensure Salary_positions.csv is placed in the same directory as your script.
+2. Save the code as slip05_q2.py
+3. Install libraries: pip install pandas numpy scikit-learn
+4. Run the script: python slip05_q2.py
